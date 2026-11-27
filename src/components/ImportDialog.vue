@@ -211,7 +211,7 @@ const FAIL_STYLE = {
         aria-modal="true"
         aria-labelledby="import-title"
         class="flex max-h-full w-full flex-col overflow-hidden rounded-xl bg-white shadow-[0_24px_60px_rgba(0,0,0,0.3)] transition-[max-width] duration-200"
-        :class="result ? 'max-w-[760px]' : 'max-w-[600px]'"
+        :class="result ? 'max-w-[1140px]' : 'max-w-[900px]'"
       >
         <!-- header -->
         <div class="flex items-center justify-between gap-4 border-b border-line px-6 py-4">
