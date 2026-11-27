@@ -42,11 +42,11 @@ function attrLine(a: FieldAttr): string {
 }
 
 export function typeName(doc: XsdDocument): string {
-  return `DT_${doc.name || 'UNNAMED'}`
+  return doc.name || 'UNNAMED'
 }
 
 export function messageName(doc: XsdDocument): string {
-  return `MT_${doc.name || 'UNNAMED'}`
+  return doc.name || 'UNNAMED'
 }
 
 export function generateXsd(doc: XsdDocument): XsdResult {

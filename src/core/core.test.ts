@@ -69,8 +69,9 @@ describe('xsd', () => {
     item.children = [matnr, createNode('QTY', '1..1')]
     const doc: XsdDocument = { name: 'ORDER_IF', namespace: 'urn:example:order', output: 'MT', root }
     const { text, fileName, ranges } = generateXsd(doc)
-    expect(fileName).toBe('MT_ORDER_IF.xsd')
-    expect(text).toContain('<xsd:element name="MT_ORDER_IF" type="DT_ORDER_IF"/>')
+    expect(fileName).toBe('ORDER_IF.xsd')
+    expect(text).toContain('<xsd:element name="ORDER_IF" type="ORDER_IF"/>')
+    expect(text).toContain('<xsd:complexType name="ORDER_IF">')
     expect(text).toContain('<xsd:element name="ITEM" minOccurs="0" maxOccurs="unbounded">')
     expect(text).toContain('<xsd:attribute name="hasQuot" type="xsd:string" fixed="No"/>')
     expect(text).toContain('<xsd:documentation>자재 &lt;번호&gt;</xsd:documentation>')
@@ -80,9 +81,10 @@ describe('xsd', () => {
   })
 
   it('generates DT without root element', () => {
-    const doc: XsdDocument = { name: 'X', namespace: '', output: 'DT', root: rootWith('A') }
-    const { text } = generateXsd(doc)
-    expect(text).not.toContain('MT_X')
+    const doc: XsdDocument = { name: 'DT_X', namespace: '', output: 'DT', root: rootWith('A') }
+    const { text, fileName } = generateXsd(doc)
+    expect(fileName).toBe('DT_X.xsd')
+    expect(text).not.toContain('<xsd:element name="DT_X"')
     expect(text).toContain('<xsd:complexType name="DT_X">')
   })
 })

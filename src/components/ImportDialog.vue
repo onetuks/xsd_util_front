@@ -172,8 +172,7 @@ const stats = computed(() => {
     issues: result.value ? validate(result.value.root).size : 0,
   }
 })
-const typeName = computed(() => `DT_${result.value?.name || 'UNNAMED'}`)
-const messageName = computed(() => `MT_${result.value?.name || 'UNNAMED'}`)
+const rootName = computed(() => result.value?.name || 'UNNAMED')
 
 function formatSize(bytes: number) {
   return bytes < 1024 ? `${bytes} B` : bytes < 1024 * 1024 ? `${(bytes / 1024).toFixed(1)} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`
@@ -328,7 +327,7 @@ const FAIL_STYLE = {
             <div class="flex flex-wrap items-center gap-x-6 gap-y-2 rounded-lg border border-line px-4 py-3">
               <div class="flex items-center gap-2">
                 <span class="rounded bg-accent px-1.5 py-0.5 text-[11px] font-bold text-white">{{ result.output }}</span>
-                <span class="font-mono text-[13px] font-medium">{{ result.output === 'MT' ? messageName : typeName }}</span>
+                <span class="font-mono text-[13px] font-medium">{{ rootName }}</span>
               </div>
               <div class="min-w-0 truncate font-mono text-xs text-muted">{{ result.namespace || '(namespace 없음)' }}</div>
               <div class="ml-auto flex flex-wrap gap-x-4 text-xs text-ink-2">

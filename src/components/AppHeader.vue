@@ -4,12 +4,19 @@ import { useEditor } from '../composables/useEditor'
 import { shortcutOf } from '../core/keymap'
 import type { OutputKind } from '../core/types'
 
-const { doc, xsd, isEmpty, run, setDocField, showToast, server, serverBusy, isDirty, drawer, importOpen } = useEditor()
+const { doc, xsd, isEmpty, run, setDocField, newDocument, showToast, server, serverBusy, isDirty, drawer, importOpen } = useEditor()
 
 const name = ref(doc.name)
 const namespace = ref(doc.namespace)
 watch(() => doc.name, (v) => (name.value = v))
 watch(() => doc.namespace, (v) => (namespace.value = v))
+
+function backToHome() {
+  drawer.value = null
+  importOpen.value = false
+  if (isEmpty.value) return
+  newDocument()
+}
 
 function commitName() {
   const v = name.value.trim()
@@ -52,14 +59,14 @@ function download() {
 
 <template>
   <header class="flex flex-wrap items-center gap-4 border-b border-line bg-white px-6 py-3">
-    <div class="flex items-center gap-2.5">
+    <button type="button" class="flex cursor-pointer items-center gap-2.5 text-left" @click="backToHome">
       <img
         src="/app-icon.png"
         alt="XSD Util"
         class="size-8 rounded-lg border border-line/80 shadow-xs"
       />
       <div class="text-base font-bold">XSD Util</div>
-    </div>
+    </button>
     <div class="flex items-center gap-1.5">
       <button
         type="button"

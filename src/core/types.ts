@@ -28,7 +28,7 @@ export interface FieldNode {
 export type OutputKind = 'DT' | 'MT'
 
 export interface XsdDocument {
-  /** Base name, e.g. ORDER_IF → DT_ORDER_IF / MT_ORDER_IF */
+  /** Root type / element name used as-is (e.g. DT_ORDER_IF, MT_ORDER_IF, ORDER_IF) */
   name: string
   namespace: string
   output: OutputKind
